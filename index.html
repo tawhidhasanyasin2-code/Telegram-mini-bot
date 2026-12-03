@@ -35,72 +35,62 @@ body{background:#050a1e;color:#fff;padding-bottom:110px}
 </style>
 </head>
 <body>
-
 <div class="top">
 <div style="display:flex;gap:10px;align-items:center"><div class="avatar">T</div><div><div style="font-size:12px;opacity:.6">GOOD AFTERNOON</div><b style="font-size:20px">Tawhid</b></div></div>
 <div class="pill">🪙 $<span id="balTop">0.13</span></div>
 </div>
-
 <div id="p-home" class="page active">
 <div class="card">
 <div class="small">AVAILABLE BALANCE 👁️</div>
 <div class="big">$<span id="bal">0.13</span></div>
 <div style="background:rgba(255,255,255,.15);display:inline-block;padding:6px 12px;border-radius:20px;font-size:13px">↗ Ads wallet $<span id="adsBal">0.00</span> USDT</div>
 <div class="btnrow"><button class="btn btn-white" onclick="show('wallet')">↓ Withdraw</button><button class="btn btn-ghost" onclick="show('earn')">✦ Earn more</button></div>
-<img src="coin.png" style="position:absolute;right:8px;top:12px;width:115px;height:115px;border-radius:50%;object-fit:cover;border:2px solid #fff">
+<img src="received_1208765505145396.jpeg" style="position:absolute;right:8px;top:12px;width:115px;height:115px;border-radius:50%;object-fit:cover;border:2px solid #fff">
 </div>
-
 <div style="text-align:center;margin:22px 0 8px">
-<img src="coin.png" class="coin-btn" onclick="tapCoin(event)">
+<img src="received_1208765505145396.jpeg" class="coin-btn" onclick="tapCoin(event)">
 <div style="margin-top:12px;font-size:18px;font-weight:bold">Tap Coin to Earn!</div>
 <div style="opacity:.6;font-size:13px">+ $0.001 per tap</div>
 </div>
-
 <div class="grid4">
 <div onclick="show('tasks')"><div class="iconbox" style="background:#3b6cff">📋</div>Tasks</div>
 <div onclick="show('earn')"><div class="iconbox" style="background:#00bfae">▶️</div>Watch</div>
 <div onclick="show('friends')"><div class="iconbox" style="background:#9b4dff">👥</div>Invite</div>
 <div onclick="show('wallet')"><div class="iconbox" style="background:#f5b53f">🕐</div>History</div>
 </div>
-<div class="banner"><div style="letter-spacing:1px;font-size:13px">WATCH AND EARN</div><h2 style="margin:6px 0">$0.010 per video</h2><p style="opacity:.9">Up to 200 short videos every day, paid instantly.</p><div style="text-align:right;font-size:50px">▶️🪙</div></div>
+<div class="banner"><div style="letter-spacing:1px;font-size:13px">WATCH AND EARN</div><h2 style="margin:6px 0">$0.010 per video</h2><p style="opacity:.9">Up to 200 short videos every day, paid instantly.</p></div>
 <div class="card2"><b>📢 Join Our Channel</b><p style="margin:8px 0;opacity:.8">Join @ernigtawhid for new tasks & payouts</p><a href="https://t.me/ernigtawhid" target="_blank" style="color:#2ea5ff;font-weight:bold;text-decoration:none">Join Channel →</a></div>
 </div>
-
 <div id="p-tasks" class="page">
 <div class="card"><h1>Tasks</h1><p style="margin:8px 0;opacity:.9">Complete simple tasks and get paid in USDT the moment they are verified.</p><span style="background:rgba(255,255,255,.2);padding:6px 12px;border-radius:20px">✓ <span id="doneCount">0</span> completed</span></div>
 <div id="taskList"></div>
 </div>
-
 <div id="p-earn" class="page">
 <div class="card"><h1>Watch and earn</h1><p style="margin:8px 0">Watch short videos to the end and collect a reward for every one, every day.</p></div>
 <div class="card2"><div style="display:flex;justify-content:space-between"><span>Today's Earnings</span><b style="color:#00e5c0">$<span id="todayEarn">0.000</span></b></div><div style="background:#1a2b5e;height:8px;border-radius:10px;margin:12px 0"><div id="prog" style="width:0%;height:100%;background:#00e5c0;border-radius:10px"></div></div><div style="display:flex;justify-content:space-between;opacity:.7;font-size:13px"><span>$0.010 per ad · 200 ads daily</span><span><span id="adCount">0</span>/200 ads</span></div></div>
 <button class="watchbtn" onclick="watchAd()">▶ Watch Ad $0.010</button>
 <div class="card2"><div>Ads Wallet Balance</div><div class="big" style="font-size:36px;color:#00e5c0">$<span id="adsBal2">0.00</span> USDT</div><button class="btn btn-ghost" style="width:100%" onclick="withdraw('Ads')">Withdraw Ads Earnings →</button></div>
-<div style="text-align:center"><img src="coin.png" style="width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid #00e5c0;margin:10px"></div>
+<div style="text-align:center"><img src="received_1208765505145396.jpeg" style="width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid #00e5c0;margin:10px"></div>
 </div>
-
 <div id="p-friends" class="page">
 <div class="card" style="background:linear-gradient(135deg,#7b2fff,#4d2fff)"><h1>Invite friends</h1><p style="margin:8px 0">Bring your friends to Click On USDT and earn a bonus for each one who joins.</p></div>
 <div class="card2"><b>Your Invite Link</b><div style="display:flex;gap:8px;align-items:center;margin:12px 0;background:#0a1230;padding:10px;border-radius:12px"><span style="flex:1;color:#00e5c0;font-size:13px" id="link">https://t.me/clickonusdt_bot?start=...</span><button class="copy" onclick="copyLink()">Copy</button></div><button class="btn" style="background:linear-gradient(90deg,#2ea5ff,#00e5c0);width:100%" onclick="copyLink()">Share with friends →</button></div>
 <div style="display:flex;gap:10px;margin:0 14px"><div class="card2" style="flex:1;margin:0"><div>👤 Friend joins</div><b style="color:#00ff88;font-size:22px">+$0.03</b><div style="background:#0a3d22;display:inline-block;padding:4px 10px;border-radius:10px;margin-top:6px;font-size:12px">Instant</div></div><div class="card2" style="flex:1;margin:0"><div>✓ Completes 3 tasks</div><b style="color:#00ff88;font-size:22px">+$0.02</b><div style="background:#0a3d22;display:inline-block;padding:4px 10px;border-radius:10px;margin-top:6px;font-size:12px">Auto-paid</div></div></div>
 <div class="card2"><b>Your Friends</b><p style="margin-top:8px;opacity:.7">0 Friends • $0.00 Earned</p></div>
 </div>
-
 <div id="p-wallet" class="page">
 <div class="card"><h1>Wallet</h1><p style="margin:8px 0">Your earnings in one place. Withdraw USDT straight to your own address.</p><span style="border:1px solid rgba(255,255,255,.5);padding:4px 12px;border-radius:20px">BEP20</span></div>
 <div class="card2"><div>Main Wallet (Tasks + Referrals)</div><div class="big" style="color:#00e5c0">$<span id="bal2">0.13</span> <span style="font-size:16px;color:#fff">USDT</span></div><button class="btn" style="background:linear-gradient(90deg,#2ea5ff,#00e5c0);width:100%" onclick="withdraw('Main')">Withdraw →</button></div>
 <div class="card2"><div>Ads Wallet</div><div class="big" style="color:#00e5c0">$<span id="adsBal3">0.00</span> USDT</div><button class="btn btn-ghost" style="width:100%;color:#00e5c0" onclick="withdraw('Ads')">Withdraw →</button></div>
 <div class="card2"><p style="opacity:.7">Minimum withdraw $1.00 · On-chain in USDT</p><p style="margin-top:10px">Withdraw History</p><p style="opacity:.6;font-size:13px;margin-top:6px">No history yet</p></div>
 </div>
-
 <div class="nav">
 <div id="n-home" class="active" onclick="show('home')">🏠<br>Home</div>
 <div id="n-tasks" onclick="show('tasks')">📋<br>Tasks</div>
-<div onclick="show('earn')"><img src="coin.png" style="width:68px;height:68px;border-radius:50%;border:3px solid #00e5c0;margin-top:-38px;object-fit:cover">Earn</div>
+<div onclick="show('earn')"><img src="received_1208765505145396.jpeg" style="width:68px;height:68px;border-radius:50%;border:3px solid #00e5c0;margin-top:-38px;object-fit:cover">Earn</div>
 <div id="n-friends" onclick="show('friends')">👥<br>Friends</div>
 <div id="n-wallet" onclick="show('wallet')">💳<br>Wallet</div>
 </div>
-
 <div id="wdModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;align-items:flex-end">
 <div style="background:#0b1230;width:100%;border-radius:28px 28px 0 0;padding:20px;padding-bottom:30px">
 <div style="width:60px;height:5px;background:#333;border-radius:10px;margin:0 auto 16px"></div>
@@ -121,7 +111,6 @@ body{background:#050a1e;color:#fff;padding-bottom:110px}
 <button onclick="closeWd()" style="width:100%;background:none;border:none;color:#fff;opacity:.6;margin-top:8px;cursor:pointer">Cancel</button>
 </div>
 </div>
-
 <div id="adModal" style="display:none;position:fixed;inset:0;background:#000;z-index:1000;text-align:center;padding:30px 20px">
 <div style="background:linear-gradient(135deg,#2ea5ff,#7b2fff);border-radius:24px;padding:24px">
 <div style="font-size:50px">🎬</div>
@@ -133,7 +122,6 @@ body{background:#050a1e;color:#fff;padding-bottom:110px}
 </div>
 <button id="adCloseBtn" onclick="closeAd()" style="margin-top:20px;background:#333;color:#fff;border:none;padding:14px 24px;border-radius:14px;font-size:16px;opacity:.4" disabled>Wait 10s...</button>
 </div>
-
 <script>
 let bal=parseFloat(localStorage.getItem('cou_bal')||0.13);
 let ads=parseFloat(localStorage.getItem('cou_ads')||0);
