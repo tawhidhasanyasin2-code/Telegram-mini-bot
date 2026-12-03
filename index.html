@@ -13,7 +13,7 @@ body{background:#050a1e;color:#fff;padding-bottom:110px}
 .card{background:linear-gradient(135deg,#3b6cff,#2a4de0);border-radius:24px;padding:20px;margin:0 14px;position:relative;overflow:hidden}
 .card2{background:linear-gradient(135deg,#1a2b5e,#0e1738);border-radius:24px;padding:18px;margin:14px;border:1px solid #22336b}
 .small{font-size:12px;letter-spacing:1px;opacity:.8}
-.big{font-size:48px;font-weight:900;margin:8px 0}
+.big{font-size:32px;font-weight:900;margin:8px 0;word-break:break-all}
 .btnrow{display:flex;gap:10px;margin-top:14px}
 .btn{flex:1;padding:13px;border-radius:14px;border:none;font-weight:bold;font-size:16px;cursor:pointer}
 .btn-white{background:#fff;color:#1a3cff}
@@ -37,12 +37,12 @@ body{background:#050a1e;color:#fff;padding-bottom:110px}
 <body>
 <div class="top">
 <div style="display:flex;gap:10px;align-items:center"><div class="avatar">T</div><div><div style="font-size:12px;opacity:.6">GOOD AFTERNOON</div><b style="font-size:20px">Tawhid</b></div></div>
-<div class="pill">🪙 $<span id="balTop">0.13</span></div>
+<div class="pill">🪙 $<span id="balTop">0.130000000</span></div>
 </div>
 <div id="p-home" class="page active">
 <div class="card">
 <div class="small">AVAILABLE BALANCE 👁️</div>
-<div class="big">$<span id="bal">0.13</span></div>
+<div class="big">$<span id="bal">0.130000000</span></div>
 <div style="background:rgba(255,255,255,.15);display:inline-block;padding:6px 12px;border-radius:20px;font-size:13px">↗ Ads wallet $<span id="adsBal">0.00</span> USDT</div>
 <div class="btnrow"><button class="btn btn-white" onclick="show('wallet')">↓ Withdraw</button><button class="btn btn-ghost" onclick="show('earn')">✦ Earn more</button></div>
 <img src="received_1208765505145396.jpeg" style="position:absolute;right:8px;top:12px;width:115px;height:115px;border-radius:50%;object-fit:cover;border:2px solid #fff">
@@ -50,7 +50,7 @@ body{background:#050a1e;color:#fff;padding-bottom:110px}
 <div style="text-align:center;margin:22px 0 8px">
 <img src="received_1208765505145396.jpeg" class="coin-btn" onclick="tapCoin(event)">
 <div style="margin-top:12px;font-size:18px;font-weight:bold">Tap Coin to Earn!</div>
-<div style="opacity:.6;font-size:13px">+ $0.001 per tap</div>
+<div style="opacity:.6;font-size:13px">+ $0.000000001 per tap</div>
 </div>
 <div class="grid4">
 <div onclick="show('tasks')"><div class="iconbox" style="background:#3b6cff">📋</div>Tasks</div>
@@ -80,7 +80,7 @@ body{background:#050a1e;color:#fff;padding-bottom:110px}
 </div>
 <div id="p-wallet" class="page">
 <div class="card"><h1>Wallet</h1><p style="margin:8px 0">Your earnings in one place. Withdraw USDT straight to your own address.</p><span style="border:1px solid rgba(255,255,255,.5);padding:4px 12px;border-radius:20px">BEP20</span></div>
-<div class="card2"><div>Main Wallet (Tasks + Referrals)</div><div class="big" style="color:#00e5c0">$<span id="bal2">0.13</span> <span style="font-size:16px;color:#fff">USDT</span></div><button class="btn" style="background:linear-gradient(90deg,#2ea5ff,#00e5c0);width:100%" onclick="withdraw('Main')">Withdraw →</button></div>
+<div class="card2"><div>Main Wallet (Tasks + Referrals)</div><div class="big" style="color:#00e5c0">$<span id="bal2">0.130000000</span> <span style="font-size:16px;color:#fff">USDT</span></div><button class="btn" style="background:linear-gradient(90deg,#2ea5ff,#00e5c0);width:100%" onclick="withdraw('Main')">Withdraw →</button></div>
 <div class="card2"><div>Ads Wallet</div><div class="big" style="color:#00e5c0">$<span id="adsBal3">0.00</span> USDT</div><button class="btn btn-ghost" style="width:100%;color:#00e5c0" onclick="withdraw('Ads')">Withdraw →</button></div>
 <div class="card2"><p style="opacity:.7">Minimum withdraw $1.00 · On-chain in USDT</p><p style="margin-top:10px">Withdraw History</p><p style="opacity:.6;font-size:13px;margin-top:6px">No history yet</p></div>
 </div>
@@ -96,7 +96,7 @@ body{background:#050a1e;color:#fff;padding-bottom:110px}
 <div style="width:60px;height:5px;background:#333;border-radius:10px;margin:0 auto 16px"></div>
 <h2 style="font-size:24px">Withdraw USDT</h2>
 <div style="display:flex;gap:10px;margin:16px 0">
-<div id="wMain" onclick="selWallet('Main')" style="flex:1;background:#0a1230;border:2px solid #00e5c0;padding:14px;border-radius:16px;cursor:pointer"><div style="opacity:.6">Main wallet</div><b style="font-size:22px">$<span class="balTxt">0.13</span></b></div>
+<div id="wMain" onclick="selWallet('Main')" style="flex:1;background:#0a1230;border:2px solid #00e5c0;padding:14px;border-radius:16px;cursor:pointer"><div style="opacity:.6">Main wallet</div><b style="font-size:22px">$<span class="balTxt">0.130000000</span></b></div>
 <div id="wAds" onclick="selWallet('Ads')" style="flex:1;background:#0a1230;border:1px solid #22336b;padding:14px;border-radius:16px;cursor:pointer"><div style="opacity:.6">Ads wallet</div><b style="font-size:22px">$<span class="adsTxt">0.00</span></b></div>
 </div>
 <div style="display:flex;justify-content:space-between"><span style="opacity:.7">Amount (USDT)</span><b style="color:#00e5c0;cursor:pointer" onclick="setMax()">MAX</b></div>
@@ -135,9 +135,9 @@ let tasks=[
 ];
 let done=JSON.parse(localStorage.getItem('cou_done')||"[]");
 function update(){
-document.querySelectorAll('#bal,#bal2,#balTop').forEach(e=>e.innerText=bal.toFixed(2));
+document.querySelectorAll('#bal,#bal2,#balTop').forEach(e=>e.innerText=bal.toFixed(9));
 document.querySelectorAll('#adsBal,#adsBal2,#adsBal3').forEach(e=>e.innerText=ads.toFixed(2));
-document.querySelectorAll('.balTxt').forEach(e=>e.innerText=bal.toFixed(2));
+document.querySelectorAll('.balTxt').forEach(e=>e.innerText=bal.toFixed(9));
 document.querySelectorAll('.adsTxt').forEach(e=>e.innerText=ads.toFixed(2));
 document.getElementById('todayEarn').innerText=today.toFixed(3);
 document.getElementById('adCount').innerText=adCount;
@@ -146,9 +146,9 @@ document.getElementById('doneCount').innerText=done.length;
 localStorage.setItem('cou_bal',bal);localStorage.setItem('cou_ads',ads);localStorage.setItem('cou_today',today);localStorage.setItem('cou_adCount',adCount);
 }
 function tapCoin(e){
-bal+=0.001;update();
+bal+=0.000000001;update();
 let s=document.createElement('div');
-s.innerText='+$0.001';s.style.cssText='position:fixed;left:'+(e.clientX-20)+'px;top:'+(e.clientY-30)+'px;color:#00ff88;font-weight:bold;font-size:20px;z-index:1001;pointer-events:none';
+s.innerText='+$0.000000001';s.style.cssText='position:fixed;left:'+(e.clientX-20)+'px;top:'+(e.clientY-30)+'px;color:#00ff88;font-weight:bold;font-size:14px;z-index:1001;pointer-events:none';
 document.body.appendChild(s);
 setTimeout(()=>s.remove(),800);
 }
@@ -210,7 +210,7 @@ document.getElementById('wAds').style.border=t=='Ads'?'2px solid #00e5c0':'1px s
 }
 function setMax(){
 let v=selW=='Main'?bal:ads;
-document.getElementById('wdAmt').value=v.toFixed(2);
+document.getElementById('wdAmt').value=v.toFixed(9);
 calcFee();
 }
 function calcFee(){
