@@ -8,7 +8,7 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#050a1e;color:#fff;padding-bottom:110px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:16px}
-.avatar{width:48px;height:48px;background:#f5b53f;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;color:#fff}
+.avatar{width:48px;height:48px;background:#f5b53f;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold}
 .pill{background:#101a3d;padding:8px 12px;border-radius:20px;font-weight:bold}
 .card{background:linear-gradient(135deg,#3b6cff,#2a4de0);border-radius:24px;padding:20px;margin:0 14px;position:relative;overflow:hidden}
 .card2{background:linear-gradient(135deg,#1a2b5e,#0e1738);border-radius:24px;padding:18px;margin:14px;border:1px solid #22336b}
@@ -25,13 +25,13 @@ body{background:#050a1e;color:#fff;padding-bottom:110px}
 .reward{background:#0a9a5e;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold}
 .start{background:linear-gradient(135deg,#2ea5ff,#00e5c0);border:none;padding:10px 14px;border-radius:12px;font-weight:bold;cursor:pointer}
 .watchbtn{width:calc(100% - 28px);margin:14px;background:linear-gradient(90deg,#2ea5ff,#00e5c0);border:none;padding:16px;border-radius:18px;font-size:18px;font-weight:bold;cursor:pointer}
-.input{width:100%;background:#0a1230;border:1px solid #22336b;color:#fff;padding:13px;border-radius:12px;margin:8px 0}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#0b1230;display:flex;justify-content:space-around;padding:10px 0 18px;border-top:1px solid #22336b;z-index:99}
 .nav div{text-align:center;font-size:12px;opacity:.6;cursor:pointer}
 .nav div.active{opacity:1;color:#2ea5ff}
-.center{width:68px;height:68px;background:linear-gradient(135deg,#2ea5ff,#1a3cff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;border:3px solid #00e5c0;margin-top:-38px}
 .page{display:none}.page.active{display:block}
 .copy{background:#0a1230;border:1px solid #2ea5ff;color:#2ea5ff;padding:8px 12px;border-radius:10px}
+.coin-btn{width:200px;height:200px;border-radius:50%;border:4px solid #00e5c0;object-fit:cover;cursor:pointer;box-shadow:0 0 30px rgba(0,229,192,.6);transition:transform .1s}
+.coin-btn:active{transform:scale(.92)}
 </style>
 </head>
 <body>
@@ -41,15 +41,21 @@ body{background:#050a1e;color:#fff;padding-bottom:110px}
 <div class="pill">🪙 $<span id="balTop">0.13</span></div>
 </div>
 
-<!-- HOME -->
 <div id="p-home" class="page active">
 <div class="card">
 <div class="small">AVAILABLE BALANCE 👁️</div>
 <div class="big">$<span id="bal">0.13</span></div>
 <div style="background:rgba(255,255,255,.15);display:inline-block;padding:6px 12px;border-radius:20px;font-size:13px">↗ Ads wallet $<span id="adsBal">0.00</span> USDT</div>
 <div class="btnrow"><button class="btn btn-white" onclick="show('wallet')">↓ Withdraw</button><button class="btn btn-ghost" onclick="show('earn')">✦ Earn more</button></div>
-<div style="position:absolute;right:10px;top:20px;font-size:110px;opacity:.9">🪙</div>
+<img src="coin.png" style="position:absolute;right:8px;top:12px;width:115px;height:115px;border-radius:50%;object-fit:cover;border:2px solid #fff">
 </div>
+
+<div style="text-align:center;margin:22px 0 8px">
+<img src="coin.png" class="coin-btn" onclick="tapCoin(event)">
+<div style="margin-top:12px;font-size:18px;font-weight:bold">Tap Coin to Earn!</div>
+<div style="opacity:.6;font-size:13px">+ $0.001 per tap</div>
+</div>
+
 <div class="grid4">
 <div onclick="show('tasks')"><div class="iconbox" style="background:#3b6cff">📋</div>Tasks</div>
 <div onclick="show('earn')"><div class="iconbox" style="background:#00bfae">▶️</div>Watch</div>
@@ -60,21 +66,19 @@ body{background:#050a1e;color:#fff;padding-bottom:110px}
 <div class="card2"><b>📢 Join Our Channel</b><p style="margin:8px 0;opacity:.8">Join @ernigtawhid for new tasks & payouts</p><a href="https://t.me/ernigtawhid" target="_blank" style="color:#2ea5ff;font-weight:bold;text-decoration:none">Join Channel →</a></div>
 </div>
 
-<!-- TASKS -->
 <div id="p-tasks" class="page">
 <div class="card"><h1>Tasks</h1><p style="margin:8px 0;opacity:.9">Complete simple tasks and get paid in USDT the moment they are verified.</p><span style="background:rgba(255,255,255,.2);padding:6px 12px;border-radius:20px">✓ <span id="doneCount">0</span> completed</span></div>
 <div id="taskList"></div>
 </div>
 
-<!-- EARN -->
 <div id="p-earn" class="page">
 <div class="card"><h1>Watch and earn</h1><p style="margin:8px 0">Watch short videos to the end and collect a reward for every one, every day.</p></div>
 <div class="card2"><div style="display:flex;justify-content:space-between"><span>Today's Earnings</span><b style="color:#00e5c0">$<span id="todayEarn">0.000</span></b></div><div style="background:#1a2b5e;height:8px;border-radius:10px;margin:12px 0"><div id="prog" style="width:0%;height:100%;background:#00e5c0;border-radius:10px"></div></div><div style="display:flex;justify-content:space-between;opacity:.7;font-size:13px"><span>$0.010 per ad · 200 ads daily</span><span><span id="adCount">0</span>/200 ads</span></div></div>
 <button class="watchbtn" onclick="watchAd()">▶ Watch Ad $0.010</button>
 <div class="card2"><div>Ads Wallet Balance</div><div class="big" style="font-size:36px;color:#00e5c0">$<span id="adsBal2">0.00</span> USDT</div><button class="btn btn-ghost" style="width:100%" onclick="withdraw('Ads')">Withdraw Ads Earnings →</button></div>
+<div style="text-align:center"><img src="coin.png" style="width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid #00e5c0;margin:10px"></div>
 </div>
 
-<!-- FRIENDS -->
 <div id="p-friends" class="page">
 <div class="card" style="background:linear-gradient(135deg,#7b2fff,#4d2fff)"><h1>Invite friends</h1><p style="margin:8px 0">Bring your friends to Click On USDT and earn a bonus for each one who joins.</p></div>
 <div class="card2"><b>Your Invite Link</b><div style="display:flex;gap:8px;align-items:center;margin:12px 0;background:#0a1230;padding:10px;border-radius:12px"><span style="flex:1;color:#00e5c0;font-size:13px" id="link">https://t.me/clickonusdt_bot?start=...</span><button class="copy" onclick="copyLink()">Copy</button></div><button class="btn" style="background:linear-gradient(90deg,#2ea5ff,#00e5c0);width:100%" onclick="copyLink()">Share with friends →</button></div>
@@ -82,7 +86,6 @@ body{background:#050a1e;color:#fff;padding-bottom:110px}
 <div class="card2"><b>Your Friends</b><p style="margin-top:8px;opacity:.7">0 Friends • $0.00 Earned</p></div>
 </div>
 
-<!-- WALLET -->
 <div id="p-wallet" class="page">
 <div class="card"><h1>Wallet</h1><p style="margin:8px 0">Your earnings in one place. Withdraw USDT straight to your own address.</p><span style="border:1px solid rgba(255,255,255,.5);padding:4px 12px;border-radius:20px">BEP20</span></div>
 <div class="card2"><div>Main Wallet (Tasks + Referrals)</div><div class="big" style="color:#00e5c0">$<span id="bal2">0.13</span> <span style="font-size:16px;color:#fff">USDT</span></div><button class="btn" style="background:linear-gradient(90deg,#2ea5ff,#00e5c0);width:100%" onclick="withdraw('Main')">Withdraw →</button></div>
@@ -93,9 +96,42 @@ body{background:#050a1e;color:#fff;padding-bottom:110px}
 <div class="nav">
 <div id="n-home" class="active" onclick="show('home')">🏠<br>Home</div>
 <div id="n-tasks" onclick="show('tasks')">📋<br>Tasks</div>
-<div onclick="show('earn')"><div class="center">🪙</div>Earn</div>
+<div onclick="show('earn')"><img src="coin.png" style="width:68px;height:68px;border-radius:50%;border:3px solid #00e5c0;margin-top:-38px;object-fit:cover">Earn</div>
 <div id="n-friends" onclick="show('friends')">👥<br>Friends</div>
 <div id="n-wallet" onclick="show('wallet')">💳<br>Wallet</div>
+</div>
+
+<div id="wdModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;align-items:flex-end">
+<div style="background:#0b1230;width:100%;border-radius:28px 28px 0 0;padding:20px;padding-bottom:30px">
+<div style="width:60px;height:5px;background:#333;border-radius:10px;margin:0 auto 16px"></div>
+<h2 style="font-size:24px">Withdraw USDT</h2>
+<div style="display:flex;gap:10px;margin:16px 0">
+<div id="wMain" onclick="selWallet('Main')" style="flex:1;background:#0a1230;border:2px solid #00e5c0;padding:14px;border-radius:16px;cursor:pointer"><div style="opacity:.6">Main wallet</div><b style="font-size:22px">$<span class="balTxt">0.13</span></b></div>
+<div id="wAds" onclick="selWallet('Ads')" style="flex:1;background:#0a1230;border:1px solid #22336b;padding:14px;border-radius:16px;cursor:pointer"><div style="opacity:.6">Ads wallet</div><b style="font-size:22px">$<span class="adsTxt">0.00</span></b></div>
+</div>
+<div style="display:flex;justify-content:space-between"><span style="opacity:.7">Amount (USDT)</span><b style="color:#00e5c0;cursor:pointer" onclick="setMax()">MAX</b></div>
+<input id="wdAmt" oninput="calcFee()" type="number" placeholder="Min $1.00" style="width:100%;background:#0a1230;border:1px solid #22336b;color:#fff;padding:15px;border-radius:14px;margin:10px 0;font-size:16px">
+<div style="background:#0a1230;border:1px solid #22336b;padding:13px;border-radius:14px;opacity:.8">Fee 30% • You receive <b id="youGet">-</b></div>
+<div style="margin:14px 0 8px;opacity:.7">Network</div>
+<div style="background:#0a1230;border:1px solid #22336b;padding:15px;border-radius:14px;display:flex;justify-content:space-between"><span>BEP20</span><span>⌄</span></div>
+<div style="margin:14px 0 8px;opacity:.7">Wallet address</div>
+<input id="wdAddr" placeholder="0x..." style="width:100%;background:#0a1230;border:1px solid #22336b;color:#fff;padding:15px;border-radius:14px;font-size:16px">
+<button onclick="submitWd()" style="width:100%;background:linear-gradient(90deg,#2ea5ff,#00e5c0);border:none;padding:16px;border-radius:16px;font-size:19px;font-weight:bold;margin-top:18px;cursor:pointer">Submit withdrawal</button>
+<p style="text-align:center;opacity:.5;font-size:13px;margin-top:12px">Double-check your address — on-chain payments can't be reversed.</p>
+<button onclick="closeWd()" style="width:100%;background:none;border:none;color:#fff;opacity:.6;margin-top:8px;cursor:pointer">Cancel</button>
+</div>
+</div>
+
+<div id="adModal" style="display:none;position:fixed;inset:0;background:#000;z-index:1000;text-align:center;padding:30px 20px">
+<div style="background:linear-gradient(135deg,#2ea5ff,#7b2fff);border-radius:24px;padding:24px">
+<div style="font-size:50px">🎬</div>
+<h2 style="margin:10px 0">Sponsored Ad</h2>
+<p style="opacity:.8">Watch full ad to earn reward</p>
+<div style="font-size:70px;font-weight:900;margin:20px 0" id="adTimer">10</div>
+<div style="background:rgba(255,255,255,.2);height:10px;border-radius:10px;overflow:hidden"><div id="adBar" style="width:100%;height:100%;background:#00ff88"></div></div>
+<p style="margin-top:14px">Please wait... <span id="adSec">10</span>s</p>
+</div>
+<button id="adCloseBtn" onclick="closeAd()" style="margin-top:20px;background:#333;color:#fff;border:none;padding:14px 24px;border-radius:14px;font-size:16px;opacity:.4" disabled>Wait 10s...</button>
 </div>
 
 <script>
@@ -113,11 +149,20 @@ let done=JSON.parse(localStorage.getItem('cou_done')||"[]");
 function update(){
 document.querySelectorAll('#bal,#bal2,#balTop').forEach(e=>e.innerText=bal.toFixed(2));
 document.querySelectorAll('#adsBal,#adsBal2,#adsBal3').forEach(e=>e.innerText=ads.toFixed(2));
+document.querySelectorAll('.balTxt').forEach(e=>e.innerText=bal.toFixed(2));
+document.querySelectorAll('.adsTxt').forEach(e=>e.innerText=ads.toFixed(2));
 document.getElementById('todayEarn').innerText=today.toFixed(3);
 document.getElementById('adCount').innerText=adCount;
 document.getElementById('prog').style.width=(adCount/200*100)+"%";
 document.getElementById('doneCount').innerText=done.length;
 localStorage.setItem('cou_bal',bal);localStorage.setItem('cou_ads',ads);localStorage.setItem('cou_today',today);localStorage.setItem('cou_adCount',adCount);
+}
+function tapCoin(e){
+bal+=0.001;update();
+let s=document.createElement('div');
+s.innerText='+$0.001';s.style.cssText='position:fixed;left:'+(e.clientX-20)+'px;top:'+(e.clientY-30)+'px;color:#00ff88;font-weight:bold;font-size:20px;z-index:1001;pointer-events:none';
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),800);
 }
 function renderTasks(){
 let h="";tasks.forEach((t,i)=>{
@@ -132,7 +177,30 @@ setTimeout(()=>{done.push(i);bal+=tasks[i].reward;localStorage.setItem('cou_done
 }
 function watchAd(){
 if(adCount>=200){alert("Daily limit reached");return}
-adCount++;ads+=0.01;today+=0.01;update();alert("+$0.010 added to Ads Wallet!");
+document.getElementById('adModal').style.display='block';
+let s=10;
+document.getElementById('adTimer').innerText=s;
+document.getElementById('adSec').innerText=s;
+document.getElementById('adBar').style.width='100%';
+let btn=document.getElementById('adCloseBtn');
+btn.disabled=true;btn.style.opacity='.4';btn.innerText='Wait 10s...';btn.style.background='#333';btn.style.color='#fff';
+let timer=setInterval(()=>{
+s--;
+document.getElementById('adTimer').innerText=s;
+document.getElementById('adSec').innerText=s;
+document.getElementById('adBar').style.width=(s*10)+'%';
+if(s<=0){
+clearInterval(timer);
+btn.disabled=false;btn.style.opacity='1';btn.innerText='Claim $0.010 →';btn.style.background='#00e5c0';btn.style.color='#000';
+}
+},1000);
+}
+function closeAd(){
+let btn=document.getElementById('adCloseBtn');
+if(btn.disabled) return;
+document.getElementById('adModal').style.display='none';
+adCount++;ads+=0.01;today+=0.01;update();
+alert("+$0.010 added to Ads Wallet!");
 }
 function show(p){
 document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
@@ -141,17 +209,39 @@ document.querySelectorAll('.nav div').forEach(e=>e.classList.remove('active'));
 let n=document.getElementById('n-'+p);if(n)n.classList.add('active');
 window.scrollTo(0,0);
 }
+let selW='Main';
 function withdraw(type){
-let amt=prompt(type+" Wallet - Koto USDT withdraw korba? (Min $1.00)\nTomar BEP20 wallet address dao:");
-if(!amt)return;
-let addr=prompt("Tomar USDT BEP20 Address:");
-if(!addr)return;
-alert("Withdraw Request Sent!\nAmount: $"+amt+"\nAddress: "+addr+"\n\nAdmin check kore pathabe. Channel e update paba @ernigtawhid");
+selWallet(type||'Main');
+document.getElementById('wdModal').style.display='flex';
+}
+function closeWd(){document.getElementById('wdModal').style.display='none';}
+function selWallet(t){
+selW=t;
+document.getElementById('wMain').style.border=t=='Main'?'2px solid #00e5c0':'1px solid #22336b';
+document.getElementById('wAds').style.border=t=='Ads'?'2px solid #00e5c0':'1px solid #22336b';
+}
+function setMax(){
+let v=selW=='Main'?bal:ads;
+document.getElementById('wdAmt').value=v.toFixed(2);
+calcFee();
+}
+function calcFee(){
+let a=parseFloat(document.getElementById('wdAmt').value||0);
+let get=a-(a*0.30);
+document.getElementById('youGet').innerText=a>0?'$'+get.toFixed(2):'-';
+}
+function submitWd(){
+let amt=parseFloat(document.getElementById('wdAmt').value||0);
+let addr=document.getElementById('wdAddr').value;
+if(amt<1){alert("Minimum withdraw is $1.00");return;}
+if(!addr||addr.length<10){alert("Please enter valid wallet address");return;}
+closeWd();
+alert("Withdraw Request Sent!\nWallet: "+selW+"\nAmount: $"+amt+"\nYou receive: $"+(amt*0.70).toFixed(2)+" (after 30% fee)\nAddress: "+addr+"\n\nAdmin will check and send.");
 }
 function copyLink(){
 let l="https://t.me/clickonusdt_bot?start="+Math.floor(Math.random()*100000);
 document.getElementById('link').innerText=l;
-navigator.clipboard.writeText(l);alert("Link copied! Friends der pathao");
+navigator.clipboard.writeText(l);alert("Link copied! Share with your friends");
 }
 if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand();}
 update();renderTasks();
