@@ -1,28 +1,34 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-body { text-align: center; font-family: sans-serif; background: #111; color: white; }
-button { font-size: 60px; padding: 20px 30px; border-radius: 50%; border: none; background: gold; }
-#coin { font-size: 30px; margin: 20px; }
+body{ background:#0f0f1a; color:white; text-align:center; font-family:Arial; margin:0; padding:20px; }
+.channel-btn{ display:block; background:#229ED9; color:white; text-decoration:none; padding:14px; border-radius:12px; font-weight:bold; margin:10px 0 20px 0; font-size:16px; }
+.balance{ font-size:28px; font-weight:bold; margin:10px 0; }
+.coin{ width:200px; height:200px; background:gold; border-radius:50%; font-size:80px; display:flex; align-items:center; justify-content:center; margin:20px auto; cursor:pointer; border:8px solid #d4a017; box-shadow:0 0 30px gold; user-select:none; }
+.coin:active{ transform:scale(0.95); }
 </style>
 </head>
 <body>
-<h2 id="name">Hello!</h2>
-<div id="coin">Coins: 0</div>
-<button onclick="tap()">🪙</button>
-<p>Tap kore coin jomao!</p>
+<a class="channel-btn" href="https://t.me/ernigtawhid" target="_blank">📢 Join Our Channel @ernigtawhid</a>
+<h2>CLICK ON USDT 🪙</h2>
+<div class="balance">Balance: <span id="bal">0</span> USDT</div>
+<div class="coin" onclick="tap()">🪙</div>
+<p>Coin e chap dao ar USDT jomao!</p>
+
 <script>
-Telegram.WebApp.ready();
-let user = Telegram.WebApp.initDataUnsafe.user;
-if(user){ document.getElementById('name').innerText = "Hello, " + user.first_name + "!" }
-let coins = 0;
+let bal = localStorage.getItem('bal') || 0;
+document.getElementById('bal').innerText = bal;
 function tap(){
-  coins++;
-  document.getElementById('coin').innerText = "Coins: " + coins;
+  bal = parseInt(bal) + 1;
+  document.getElementById('bal').innerText = bal;
+  localStorage.setItem('bal', bal);
+  if(window.Telegram && window.Telegram.WebApp){ window.Telegram.WebApp.HapticFeedback.impactOccurred('medium'); }
 }
+if(window.Telegram && window.Telegram.WebApp){ window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); }
 </script>
 </body>
 </html>
