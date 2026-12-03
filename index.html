@@ -5,30 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-body{ background:#0f0f1a; color:white; text-align:center; font-family:Arial; margin:0; padding:20px; }
-.channel-btn{ display:block; background:#229ED9; color:white; text-decoration:none; padding:14px; border-radius:12px; font-weight:bold; margin:10px 0 20px 0; font-size:16px; }
-.balance{ font-size:28px; font-weight:bold; margin:10px 0; }
-.coin{ width:200px; height:200px; background:gold; border-radius:50%; font-size:80px; display:flex; align-items:center; justify-content:center; margin:20px auto; cursor:pointer; border:8px solid #d4a017; box-shadow:0 0 30px gold; user-select:none; }
-.coin:active{ transform:scale(0.95); }
-</style>
-</head>
-<body>
-<a class="channel-btn" href="https://t.me/ernigtawhid" target="_blank">📢 Join Our Channel @ernigtawhid</a>
-<h2>CLICK ON USDT 🪙</h2>
-<div class="balance">Balance: <span id="bal">0</span> USDT</div>
-<div class="coin" onclick="tap()">🪙</div>
-<p>Coin e chap dao ar USDT jomao!</p>
-
-<script>
-let bal = localStorage.getItem('bal') || 0;
-document.getElementById('bal').innerText = bal;
-function tap(){
-  bal = parseInt(bal) + 1;
-  document.getElementById('bal').innerText = bal;
-  localStorage.setItem('bal', bal);
-  if(window.Telegram && window.Telegram.WebApp){ window.Telegram.WebApp.HapticFeedback.impactOccurred('medium'); }
-}
-if(window.Telegram && window.Telegram.WebApp){ window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); }
-</script>
-</body>
-</html>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:#070b1d;color:#fff;padding-bottom:110px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px}
+.avatar{width:44px;height:44px;background:#f5b942;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#fff}
+.badge{background:#132040;padding:8px 12px;border-radius:20px;font-weight:700}
+.card{background:linear-gradient(135deg,#3b6cff,#1e3cff);margin:0 14px;border-radius:24px;padding:20px;position:relative;overflow:hidden}
+.card h3{font-size:13px;letter-spacing:2px;opacity:.8}
+.big{font-size:48px;font-weight:900;margin:8px 0}
+.pill{display:inline-block;background:rgba(255,255,255,.15);padding:8px 12px;border-radius:20px;font-size:13px}
+.row{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;padding:13px;border-radius:14px;border:0;font-weight:800;font-size:15px;cursor:pointer}
+.btn-white{background:#fff;color:#1e3cff}
+.btn-glass{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 14px}
+.gitem{background:#101736;border-radius:16px;padding:12px 
